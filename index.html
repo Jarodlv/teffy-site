@@ -62,9 +62,8 @@ a{color:inherit}h1,h2{font-family:var(--ti);font-weight:800;font-variant-ligatur
 #gr div{position:relative;aspect-ratio:.78;border-radius:10px;background:#17171a;overflow:hidden;font-size:13px;font-weight:600;display:grid;place-items:center;color:#66666d}
 #gr div img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 80%;will-change:transform}#gr svg{width:20px;position:absolute;will-change:transform}
 .sti{position:absolute;will-change:transform}
-#bul{left:-10px;top:-190px;padding:14px 20px;background:#fff;color:#000;border:4px solid #000;border-radius:22px;font:800 25px/1.05 var(--ti);text-align:center;width:216px;white-space:nowrap}
+#bul{left:-186px;top:-308px;padding:14px 20px;background:#fff;color:#000;border:4px solid #000;border-radius:22px;font:800 25px/1.05 var(--ti);text-align:center;width:216px;white-space:nowrap}
 #bul::after{content:"";position:absolute;left:44px;bottom:-15px;width:22px;height:22px;background:#fff;border:solid #000;border-width:0 4px 4px 0;transform:rotate(45deg) skew(12deg,12deg)}
-#mas{left:-190px;top:-10px;width:190px}
 .fc{position:absolute;left:50%;top:50%;width:max(17vmin,112px);margin:calc(max(17vmin,112px)*-.62) 0 0 calc(max(17vmin,112px)/-2);will-change:transform;visibility:hidden}
 .fc img{display:block;width:100%;border-radius:18px;box-shadow:0 0 0 1px #ffffff30,0 18px 40px #000a}.fc p{position:absolute;left:0;right:0;bottom:0;padding:30px 12px 10px;border-radius:0 0 18px 18px;background:linear-gradient(#0000,#000b);font-size:14px;font-weight:600;line-height:1.25}.fc small{font-size:13px;font-weight:400;color:#dfe3f2;display:block}
 
@@ -162,13 +161,13 @@ const EG=(()=>{const R=72,w=208,h=435,N=innerWidth<=760?7:14,o=[],add=(x,y,a,l)=
  [[1,1,0],[-1,1,1],[-1,-1,2],[1,-1,3]].forEach(([u,v,q])=>{for(let i=0;i<N;i++){const a=(q+(i+.5)/N)*Math.PI/2,m=R*Math.cos(Math.PI/4/N);add(u*(w-R)+m*Math.cos(a),v*(h-R)+m*Math.sin(a),a,2*R*Math.sin(Math.PI/4/N))}});return o.join('')})();
 $('ph').innerHTML=EG+`<div id="bk"><div><i style="left:18px;top:18px"></i><i style="left:18px;bottom:18px"></i><i style="right:18px;top:53px"></i></div><b>TEFFY.</b></div><div id="fa"><div id="sc">
 <div id="cam"><span class="tim hh"></span><p>Pose tes téfilines et souris.</p><div id="shu"><b></b></div></div>
-<div id="pho"><img src="img/p07.jpg" alt=""><div class="bar"><span class="pill">Visible par tes amis à 17:50</span></div></div>
+<div id="pho"><img src="img/tefilines.jpg" alt=""><div class="bar"><span class="pill">Visible par tes amis à 17:50</span></div></div>
 <div id="fee"><div class="hd"><b>TEFFY.</b><p><b>Mes amis</b>Amis d'amis</p></div><div id="lis">${lk('david','Jérusalem, Israël','16:19','Jérusalem','11')}${lk('nathan','Paris, France','17:50','Paris','06')}</div><div class="tab"><b>${sv('h')}</b>${sv('s')}<b>${sv('c')}</b>${sv('k')}${sv('p')}</div></div>
 <div id="cal"><span class="tim" id="ser">0</span><p>jours de suite</p><div id="gr">${g}</div></div>
 <div id="cit">${[['Jérusalem','16:19','j'],['Paris','17:50','p'],['New York','23:17','n']].map(v=>`<div class="vi"><b></b><i></i><svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMax slice" fill="#070a18">${SK[v[2]]}</svg><p>${v[0]}<span class="tim">${v[1]}</span></p></div>`).join('')}</div>
 <div id="fla"></div><div id="gl"></div><div id="isl"></div></div></div>
 <div class="sti" id="bul">Encore<br>5 minutes…</div>
-<svg class="sti" id="mas" viewBox="0 0 190 84"><path d="M14 18C50 4 140 4 176 18 190 40 178 76 146 78 118 80 112 58 95 58S72 80 44 78C12 76 0 40 14 18Z" fill="#6a4fe0" stroke="#fff" stroke-width="6"/><path d="M36 42q17 14 34 0M120 42q17 14 34 0" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>`;
+`;
 const CA=[['david','Jérusalem','11',-31,-20,-9],['nathan','Paris','06',31,-23,8],['noam','Paris','05',-29,19,7],['eli','Marseille','03',32,16,-8],['yoni','Lyon','08',2,-41,3]];
 $('cards').innerHTML=CA.map(c=>`<div class="fc"><img src="img/p${c[2]}.jpg" alt=""><p>@${c[0]}<small>${c[1]}</small></p></div>`).join('');
 A('h2').forEach(h=>{h.setAttribute('aria-label',h.textContent);h.innerHTML=h.textContent.split(' ').map((w,i)=>`<span class="w" aria-hidden="true"><span style="--i:${i}">${w}</span></span>`).join(' ')});
@@ -226,13 +225,14 @@ const draw=now=>{
  /* écran */
  /* chaque écran remplace le précédent sans fondu : flash, tour complet, puis glissement */
  const sh=i==2?hp:i<2?0:1,on=sh<.3,back=ry<-155,s1=seg(tr,.12,.78),toC=i==4?s1:i>4?1:0,toK=i==5?s1:i>5?1:0;
+ put($('gl'),'opacity',i==2&&!on&&!back?0:1);
  put($('cam'),'visibility',on&&!back?'visible':'hidden');put($('pho'),'visibility',!on&&!back?'visible':'hidden');put($('pho'),'transform',`scale(${mix(1.14,1,seg(sh,.3,.5)).toFixed(3)})`);
  put($('fee'),'visibility',back&&toC<1?'visible':'hidden');put($('cit'),'visibility',toC>0&&toK<1?'visible':'hidden');put($('cal'),'visibility',toK>0?'visible':'hidden');
  $('fee').style.transform=`translateX(${-toC*30}%)`;$('cit').style.transform=`translate(${(1-toC)*101}%,${-toK*24}%)`;$('cal').style.transform=`translateY(${(1-toK)*101}%)`;
  $('shu').firstChild.style.transform=`scale(${1-.22*seg(sh,.2,.27)+.22*seg(sh,.27,.3)})`;put($('fla'),'opacity',(i==2?seg(sh,.25,.295)*(1-seg(sh,.305,.46)):0).toFixed(3));
- const out=i==2?1-seg(tr,.0,.22):0,b1=i==2?pop(cl((sh-.48)/.13))*out:0,b2=i==2?pop(cl((sh-.6)/.13))*out:0;
- $('bul').style.transform=`translate3d(${tx*14}px,${f*5}px,70px) rotate(${-6+f*2}deg) scale(${b1})`;$('mas').style.transform=`translate3d(${tx*8}px,${-f*4}px,46px) rotate(${-5+(1-b2)*40}deg) scale(${b2})`;
- put($('bul'),'visibility',b1>0?'visible':'hidden');put($('mas'),'visibility',b2>0?'visible':'hidden');$('pho').lastChild.style.opacity=seg(sh,.74,.86);
+ const out=i==2?1-seg(tr,.0,.22):0,b1=i==2?pop(cl((sh-.48)/.13))*out:0;
+ $('bul').style.transform=`translate3d(${tx*14}px,${f*5}px,70px) rotate(${-6+f*2}deg) scale(${b1})`;
+ put($('bul'),'visibility',b1>0?'visible':'hidden');$('pho').lastChild.style.opacity=seg(sh,.74,.86);
  $('lis').style.transform=`translateY(${i<3?0:i==3?-hp*150:-150-(i==4?sm(hp)*180:180)}px)`;lks.forEach((e,j)=>put2(e,j,1-(i==4?seg(hp,.02+j*.08,.24+j*.08):i>4?1:0)));
  /* photos qui sortent du téléphone */
  cards.forEach((e,j)=>{const c=CA[j],o=i==4?seg(hp,.14+j*.06,.5+j*.06):i>4?1:0,go=i==4?seg(hp,.86,1)*.12+seg(tr,0,.3)*.88:i>4?1:0,vi=o>0&&go<1;if(e._v!==vi){e._v=vi;e.style.visibility=vi?'visible':'hidden'}if(!vi)return;
