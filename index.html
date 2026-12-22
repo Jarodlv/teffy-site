@@ -61,9 +61,6 @@ a{color:inherit}h1,h2{font-family:var(--ti);font-weight:800;font-variant-ligatur
 #gr{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}#gr span{color:#77777e;font-size:13px}
 #gr div{position:relative;aspect-ratio:.78;border-radius:10px;background:#17171a;overflow:hidden;font-size:13px;font-weight:600;display:grid;place-items:center;color:#66666d}
 #gr div img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 80%;will-change:transform}#gr svg{width:20px;position:absolute;will-change:transform}
-.sti{position:absolute;will-change:transform}
-#bul{left:-186px;top:-308px;padding:14px 20px;background:#fff;color:#000;border:4px solid #000;border-radius:22px;font:800 25px/1.05 var(--ti);text-align:center;width:216px;white-space:nowrap}
-#bul::after{content:"";position:absolute;left:44px;bottom:-15px;width:22px;height:22px;background:#fff;border:solid #000;border-width:0 4px 4px 0;transform:rotate(45deg) skew(12deg,12deg)}
 .fc{position:absolute;left:50%;top:50%;width:max(17vmin,112px);margin:calc(max(17vmin,112px)*-.62) 0 0 calc(max(17vmin,112px)/-2);will-change:transform;visibility:hidden}
 .fc img{display:block;width:100%;border-radius:18px;box-shadow:0 0 0 1px #ffffff30,0 18px 40px #000a}.fc p{position:absolute;left:0;right:0;bottom:0;padding:30px 12px 10px;border-radius:0 0 18px 18px;background:linear-gradient(#0000,#000b);font-size:14px;font-weight:600;line-height:1.25}.fc small{font-size:13px;font-weight:400;color:#dfe3f2;display:block}
 
@@ -166,7 +163,6 @@ $('ph').innerHTML=EG+`<div id="bk"><div><i style="left:18px;top:18px"></i><i sty
 <div id="cal"><span class="tim" id="ser">0</span><p>jours de suite</p><div id="gr">${g}</div></div>
 <div id="cit">${[['Jérusalem','16:19','j'],['Paris','17:50','p'],['New York','23:17','n']].map(v=>`<div class="vi"><b></b><i></i><svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMax slice" fill="#070a18">${SK[v[2]]}</svg><p>${v[0]}<span class="tim">${v[1]}</span></p></div>`).join('')}</div>
 <div id="fla"></div><div id="gl"></div><div id="isl"></div></div></div>
-<div class="sti" id="bul">Encore<br>5 minutes…</div>
 `;
 const CA=[['david','Jérusalem','11',-31,-20,-9],['nathan','Paris','06',31,-23,8],['noam','Paris','05',-29,19,7],['eli','Marseille','03',32,16,-8],['yoni','Lyon','08',2,-41,3]];
 $('cards').innerHTML=CA.map(c=>`<div class="fc"><img src="img/p${c[2]}.jpg" alt=""><p>@${c[0]}<small>${c[1]}</small></p></div>`).join('');
@@ -230,9 +226,7 @@ const draw=now=>{
  put($('fee'),'visibility',back&&toC<1?'visible':'hidden');put($('cit'),'visibility',toC>0&&toK<1?'visible':'hidden');put($('cal'),'visibility',toK>0?'visible':'hidden');
  $('fee').style.transform=`translateX(${-toC*30}%)`;$('cit').style.transform=`translate(${(1-toC)*101}%,${-toK*24}%)`;$('cal').style.transform=`translateY(${(1-toK)*101}%)`;
  $('shu').firstChild.style.transform=`scale(${1-.22*seg(sh,.2,.27)+.22*seg(sh,.27,.3)})`;put($('fla'),'opacity',(i==2?seg(sh,.25,.295)*(1-seg(sh,.305,.46)):0).toFixed(3));
- const out=i==2?1-seg(tr,.0,.22):0,b1=i==2?pop(cl((sh-.48)/.13))*out:0;
- $('bul').style.transform=`translate3d(${tx*14}px,${f*5}px,70px) rotate(${-6+f*2}deg) scale(${b1})`;
- put($('bul'),'visibility',b1>0?'visible':'hidden');$('pho').lastChild.style.opacity=seg(sh,.74,.86);
+ $('pho').lastChild.style.opacity=seg(sh,.74,.86);
  $('lis').style.transform=`translateY(${i<3?0:i==3?-hp*150:-150-(i==4?sm(hp)*180:180)}px)`;lks.forEach((e,j)=>put2(e,j,1-(i==4?seg(hp,.02+j*.08,.24+j*.08):i>4?1:0)));
  /* photos qui sortent du téléphone */
  cards.forEach((e,j)=>{const c=CA[j],o=i==4?seg(hp,.14+j*.06,.5+j*.06):i>4?1:0,go=i==4?seg(hp,.86,1)*.12+seg(tr,0,.3)*.88:i>4?1:0,vi=o>0&&go<1;if(e._v!==vi){e._v=vi;e.style.visibility=vi?'visible':'hidden'}if(!vi)return;
