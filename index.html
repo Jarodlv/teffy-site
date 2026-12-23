@@ -14,7 +14,7 @@
 html{scroll-behavior:smooth;background:#000;-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 body{background:#000;color:#fff;font:17px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}h1,h2{font-family:var(--ti);font-weight:800;font-variant-ligatures:none;letter-spacing:-.035em}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border:0;border-radius:99px;background:#fff;color:#000;font:600 17px Inter,system-ui,sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer;will-change:transform}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border:0;border-radius:99px;background:#fff;color:#000;font:600 17px Inter,system-ui,sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer}
 :focus-visible{outline:3px solid var(--sun);outline-offset:4px}
 
 /* décor fixe : c'est la journée qui avance avec le scroll */
@@ -118,11 +118,11 @@ footer{position:relative;z-index:6;background:#000;padding:34px var(--g) 40px;di
  <div id="halo"></div>
  <div id="v3"><div id="cards"></div><div id="ph"></div></div>
 </div><div id="fad" aria-hidden="true"></div>
-<nav><a href="#s0">Teffy.</a><div id="hr" aria-hidden="true"><i></i><span class="hh">06:40</span></div><a class="btn mg" href="#liste">La sortie</a></nav>
+<nav><a href="#s0">Teffy.</a><div id="hr" aria-hidden="true"><i></i><span class="hh">06:40</span></div><a class="btn" href="#liste">La sortie</a></nav>
 <main>
 <section id="s0"><div>
  <h1 aria-label="Teffy."><span class="l">T</span><span class="l">e</span><span class="l">f</span><span class="l">f</span><span class="l">y</span><i class="dot"></i></h1>
- <div class="in0"><p>Une photo par jour, avec tes téfilines. Tes amis la voient à la tombée de la nuit.</p><a class="btn mg" href="#liste">Être prévenu de la sortie</a></div></div></section>
+ <div class="in0"><p>Une photo par jour, avec tes téfilines. Tes amis la voient à la tombée de la nuit.</p><a class="btn" href="#liste">Être prévenu de la sortie</a></div></div></section>
 <section><div><div class="tx"><h2>Une photo par jour.</h2><p>Le matin avant le travail ou juste avant le coucher du soleil : tu choisis ton moment, du lever du jour à la nuit.</p></div></div></section>
 <section><div><div class="tx"><h2>Pose tes téfilines et souris.</h2><p>Tu prends la photo, tu ajoutes un sticker si tu veux, et c'est envoyé.</p></div></div></section>
 <section class="r"><div><div class="tx"><h2>Floue jusqu'à la nuit.</h2><p>Personne ne voit ta photo avant l'heure. Et si tu n'as pas posté, tu ne vois pas celles des autres.</p></div></div></section>
@@ -131,7 +131,7 @@ footer{position:relative;z-index:6;background:#000;padding:34px var(--g) 40px;di
 <section><div><div class="tx"><h2>Ta série avance chaque jour.</h2><p>Chaque photo remplit ton calendrier. Shabbat et les fêtes ne cassent pas ta série.</p></div></div></section>
 <section id="s7"><div id="liste">
  <h1 aria-label="Teffy."><span class="l">T</span><span class="l">e</span><span class="l">f</span><span class="l">f</span><span class="l">y</span><i class="dot"></i></h1>
- <div id="fin"><p>Bientôt sur ton iPhone.</p><div class="ac"><a class="btn mg" href="https://www.instagram.com/teffy.app/">Suivre @teffy.app</a><button class="btn mg gh" id="cp">Copier le lien</button></div><p class="no" id="msg" role="status">La sortie sera annoncée sur Instagram.</p></div></div></section>
+ <div id="fin"><p>Bientôt sur ton iPhone.</p><div class="ac"><a class="btn" href="https://www.instagram.com/teffy.app/">Suivre @teffy.app</a><button class="btn gh" id="cp">Copier le lien</button></div><p class="no" id="msg" role="status">La sortie sera annoncée sur Instagram.</p></div></div></section>
 </main>
 <footer><b>Teffy.</b><a href="https://www.instagram.com/teffy.app/">Instagram @teffy.app</a><a href="mailto:contact@teffy.app">contact@teffy.app</a><a href="/confidentialite/">Confidentialité</a><a href="/conditions/">Conditions</a><a href="/mentions-legales/">Mentions légales</a><span>Photos et amis d'exemple</span></footer>
 <script>
@@ -181,8 +181,8 @@ const at=y=>{let i=0;while(i<M.length-1&&y>=M[i+1][0])i++;const[o,h]=M[i],f=y-o,
 const HO=[[6.67,7],[7.3,8.4],[12.6,13.6],[15.7,16.15],[17.84,18.6],[20.4,23.6],[23.65,23.75],[23.8,23.95]];
 /* deux poses par scène (entrée, sortie) reliées par une courbe sans à-coup : x vw, y vh, échelle, rx, ry, rz.
    ry passe de 14 à -336 : le téléphone fait un tour complet et l'écran change quand il est de dos. */
-const KEY=()=>{const Q=((TB+20+PS*435)/H-.5)*100;return mob?[[4,40,1.02,42,-20,16],[6,37,1.02,36,-16,13],[0,Q,1,8,-24,5],[0,Q,1,6,-10,3],[0,Q,1.02,4,8,-3],[0,Q,1.02,4,16,-4],[0,Q,1,6,-336,-4],[0,Q,1,6,-348,-2],[0,Q,.8,2,-362,0],[0,Q,.8,2,-358,0],[0,Q,1,5,-376,3],[0,Q,1,5,-368,2],[0,Q,1,6,-346,-3],[0,Q,1,6,-352,-2],[0,56,1,24,-360,0],[0,54,1,20,-360,0]]
- :[[21,40,1.06,44,-24,20],[21,36,1.06,38,-22,17],[21,3,1,10,-30,7],[21,3,1,6,-16,4],[20,3,1.05,4,8,-3],[20,3,1.05,4,18,-5],[-22,3,1,7,-334,-5],[-22,3,1,5,-346,-3],[19,4,.84,2,-364,0],[19,4,.84,2,-358,0],[20,3,1,7,-384,5],[20,3,1,5,-374,3],[20,3,1,6,-338,-5],[20,3,1,4,-350,-3],[0,H<430?98:66,1.05,26,-360,0],[0,H<430?95:63,1.05,20,-360,0]]};
+const KEY=()=>{const Q=((TB+20+PS*435)/H-.5)*100,F=$('fin'),B=((F.offsetTop+F.offsetHeight+34+PS*457)/H-.5)*100;return mob?[[4,40,1.02,42,-20,16],[6,37,1.02,36,-16,13],[0,Q,1,8,-24,5],[0,Q,1,6,-10,3],[0,Q,1.02,4,8,-3],[0,Q,1.02,4,16,-4],[0,Q,1,6,-336,-4],[0,Q,1,6,-348,-2],[0,Q,.8,2,-362,0],[0,Q,.8,2,-358,0],[0,Q,1,5,-376,3],[0,Q,1,5,-368,2],[0,Q,1,6,-346,-3],[0,Q,1,6,-352,-2],[0,Math.max(56,B+2),1,24,-360,0],[0,Math.max(54,B),1,20,-360,0]]
+ :[[21,40,1.06,44,-24,20],[21,36,1.06,38,-22,17],[21,3,1,10,-30,7],[21,3,1,6,-16,4],[20,3,1.05,4,8,-3],[20,3,1.05,4,18,-5],[-22,3,1,7,-334,-5],[-22,3,1,5,-346,-3],[19,4,.84,2,-364,0],[19,4,.84,2,-358,0],[20,3,1,7,-384,5],[20,3,1,5,-374,3],[20,3,1,6,-338,-5],[20,3,1,4,-350,-3],[0,Math.max(H<430?98:66,B+3),1.05,26,-360,0],[0,Math.max(H<430?95:63,B),1.05,20,-360,0]]};
 let KU=[],KM=[];
 const curve=()=>{KU=[];M.forEach(([,h],i)=>{const o=(h-H)/h;KU.push(i+(i==7?-.14:i?.04:0),i+o*.93)});
  KM=[0,1,2,3,4,5].map(c=>{const n=KU.length,d=[],m=[];for(let i=0;i<n-1;i++)d[i]=(ps[i+1][c]-ps[i][c])/(KU[i+1]-KU[i]);for(let i=0;i<n;i++)m[i]=!i||i==n-1?0:d[i-1]*d[i]<=0?0:2*d[i-1]*d[i]/(d[i-1]+d[i]);return m})};
@@ -242,10 +242,9 @@ const loop=n=>{draw(n);requestAnimationFrame(loop)};
 const re=()=>{size();ps=KEY();curve()};re();let rw=0,rh=0;addEventListener('resize',()=>{const h=SE[0].firstElementChild.offsetHeight,w=document.documentElement.clientWidth;if(w!==rw||h!==rh){rw=w;rh=h;re()}});const ro=new ResizeObserver(re);ro.observe(document.querySelector('main'));A('.tx').forEach(e=>ro.observe(e));if(document.fonts)document.fonts.ready.then(re);requestAnimationFrame(loop);
 const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.intersectionRatio>(mob?.86:.78))),{threshold:[0,.5,.78,.79,.86,.87,.95]});A('section>div').forEach(e=>io.observe(e));
 
-/* suivi de la souris, boutons aimantés */
+/* suivi de la souris */
 if(!calm&&matchMedia('(hover:hover)').matches){
- addEventListener('pointermove',e=>{if(px<0){hx=e.clientX;hy=e.clientY}px=e.clientX;py=e.clientY;mx=px/W*2-1;my=py/H*2-1;$('halo').style.opacity=1;
-  A('.mg').forEach(b=>{const r=b.getBoundingClientRect(),q=b._d||[0,0],dx=px-(r.left-q[0]+r.width/2),dy=py-(r.top-q[1]+r.height/2),k=Math.abs(dx)<r.width/2+44&&Math.abs(dy)<r.height/2+36;if(!k&&!b._d)return;b._d=k?[dx*.24,dy*.34]:null;b.style.transition=k?'transform .12s':'transform .6s cubic-bezier(.2,2,.4,1)';b.style.transform=k?`translate(${b._d[0]}px,${b._d[1]}px)`:''})});
+ addEventListener('pointermove',e=>{if(px<0){hx=e.clientX;hy=e.clientY}px=e.clientX;py=e.clientY;mx=px/W*2-1;my=py/H*2-1;$('halo').style.opacity=1;});
  document.documentElement.addEventListener('pointerleave',()=>{mx=my=0;px=py=-999;$('halo').style.opacity=0})}
 $('cp').addEventListener('click',async()=>{const l='https://teffy.app';try{await navigator.clipboard.writeText(l);$('msg').textContent='Lien copié. Envoie-le à un ami.'}catch(e){$('msg').textContent=l}});
 
