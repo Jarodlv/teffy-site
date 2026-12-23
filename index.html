@@ -122,7 +122,7 @@ footer{position:relative;z-index:6;background:#000;padding:34px var(--g) 40px;di
 <main>
 <section id="s0"><div>
  <h1 aria-label="Teffy."><span class="l">T</span><span class="l">e</span><span class="l">f</span><span class="l">f</span><span class="l">y</span><i class="dot"></i></h1>
- <div class="in0"><p>Une photo par jour, avec tes téfilines. Tes amis la voient à la tombée de la nuit.</p><a class="btn" href="#liste">Être prévenu de la sortie</a></div></div></section>
+ <div class="in0"><p id="inv">Une photo par jour, avec tes téfilines. Tes amis la voient à la tombée de la nuit.</p><a class="btn" id="ouv" href="#liste">Être prévenu de la sortie</a></div></div></section>
 <section><div><div class="tx"><h2>Une photo par jour.</h2><p>Le matin avant le travail ou juste avant le coucher du soleil : tu choisis ton moment, du lever du jour à la nuit.</p></div></div></section>
 <section><div><div class="tx"><h2>Pose tes téfilines et souris.</h2><p>Tu prends la photo, tu ajoutes un sticker si tu veux, et c'est envoyé.</p></div></div></section>
 <section class="r"><div><div class="tx"><h2>Floue jusqu'à la nuit.</h2><p>Personne ne voit ta photo avant l'heure. Et si tu n'as pas posté, tu ne vois pas celles des autres.</p></div></div></section>
@@ -134,6 +134,11 @@ footer{position:relative;z-index:6;background:#000;padding:34px var(--g) 40px;di
  <div id="fin"><p>Bientôt sur ton iPhone.</p><div class="ac"><a class="btn" href="https://www.instagram.com/teffy.app/">Suivre @teffy.app</a><button class="btn gh" id="cp">Copier le lien</button></div><p class="no" id="msg" role="status">La sortie sera annoncée sur Instagram.</p></div></div></section>
 </main>
 <footer><b>Teffy.</b><a href="https://www.instagram.com/teffy.app/">Instagram @teffy.app</a><a href="mailto:contact@teffy.app">contact@teffy.app</a><a href="/confidentialite/">Confidentialité</a><a href="/conditions/">Conditions</a><a href="/mentions-legales/">Mentions légales</a><span>Photos et amis d'exemple</span></footer>
+<script>
+/* le lien ou le QR code d'un profil : teffy.app/#ami=pseudo ouvre l'app */
+{const inv=()=>{const m=/^#ami=([a-z0-9._]{2,24})$/i.exec(location.hash);if(!m)return;const p=m[1].toLowerCase(),o=document.getElementById('ouv');
+document.getElementById('inv').textContent='@'+p+" t'attend sur Teffy.";o.textContent="Ouvrir dans l'app";o.href='teffy://ami/'+p};inv();addEventListener('hashchange',inv)}
+</script>
 <script>
 {
 const $=i=>document.getElementById(i),A=s=>[...document.querySelectorAll(s)];
