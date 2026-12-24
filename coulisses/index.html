@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Coulisses</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src blob: data:; connect-src https://fnjvfndpgmgkbnydmhbh.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div id="log" hidden><div class="logo">Teffy.</div><h1>Coulisses</h1>
+<form id="f1"><label class="m" for="mail">Ton adresse e-mail Teffy</label><input id="mail" type="email" autocomplete="email" required><button class="b w">Recevoir mon code</button></form>
+<form id="f2" hidden><label class="m" for="code">Le code reçu par e-mail</label><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required><button class="b w">Entrer</button><button class="b nu" type="button" id="re">Changer d'adresse</button></form>
+<p class="err" id="er" role="alert"></p></div>
+<div id="app" hidden><header id="side"><div><div class="logo">Teffy.</div><small>Coulisses</small></div><nav id="nav"></nav><button id="out">Se déconnecter</button></header>
+<main id="v"></main></div>
+<dialog id="dl"><h2 id="dt"></h2><p>La personne ne pourra plus publier, commenter ni écrire. Tu pourras rétablir son compte.</p><div><button class="b w" data-j="7">Pendant 7 jours</button><button class="b" data-j="30">Pendant 30 jours</button><button class="b d" data-j="0">Sans date de fin</button><button class="b nu" data-j="x">Annuler</button></div></dialog>
+<div id="to" role="status" hidden><span></span><button>Annuler</button></div>
+<script src="config.js"></script><script src="app.js"></script>
+</body></html>
