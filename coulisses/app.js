@@ -123,13 +123,13 @@ function det(r) {
   const note = r.genre == 'message' ? 'Tu vois seulement ce message. Le reste de la conversation reste privé.'
     : r.genre == 'photo' && r.audience && r.audience != 'monde' ? 'Photo réservée aux amis. Tu la vois seulement parce qu\'elle est signalée.' : '';
   const vis = r.genre == 'photo' ? AU[r.audience] : r.genre == 'message' ? (r.groupe ? 'Les membres du groupe' : 'La personne qui l\'a reçu') : r.genre == 'commentaire' ? 'Ceux qui voient la photo' : '';
-  return `<div id="dg" class="${img ? '' : 't'}">${img ? `<div class="ph ${v ? '' : 'bl'}">${r.genre == 'photo' ? (r.chemin ? `<img alt="Photo signalée" data-c="${E(r.chemin)}"><span class="no"></span>` : 'Photo déjà supprimée par son auteur') : portrait(r)}${r.chemin || r.portrait ? `<button class="b" data-a="show">${v ? 'Masquer' : 'Voir la photo'}</button>` : ''}</div>` : ''}
+  return `<div id="dg" class="${img ? '' : 't'}">${img ? `<div class="ph ${v ? '' : 'bl'}">${r.genre == 'photo' ? (r.chemin ? `<img alt="Photo signalée" data-c="${E(r.chemin)}"><span class="no"></span>` : 'Photo déjà supprimée ou remplacée par son auteur') : portrait(r)}${r.chemin || r.portrait ? `<button class="b" data-a="show">${v ? 'Masquer' : 'Voir la photo'}</button>` : ''}</div>` : ''}
 <div class="in"><div><h2>${E(M[r.motif] || r.motif)}</h2><p class="m">${T[r.genre]} de @${E(r.pseudo)}, il y a ${age(r.dernier)}</p></div>
 ${r.texte && r.genre != 'profil' ? `<p class="q">${E(r.texte)}</p>` : ''}<dl><dt>Signalé par</dt><dd>${r.nb} personne${r.nb > 1 ? 's' : ''}</dd>
 ${r.motifs.length > 1 ? `<dt>Aussi pour</dt><dd>${r.motifs.filter(m => m != r.motif).map(m => E(M[m] || m)).join(', ')}</dd>` : ''}
 ${r.genre == 'profil' ? `<dt>Nom</dt><dd>${E(r.nom)}</dd>${r.bio ? `<dt>Bio</dt><dd>${E(r.bio)}</dd>` : ''}` : ''}
 ${vis && r.existe ? `<dt>Visible par</dt><dd>${vis}</dd>` : ''}<dt>Inscrit depuis</dt><dd>${jour(r.inscrit)}</dd><dt>Déjà sanctionné</dt><dd>${r.avant ? r.avant + ' fois' : 'Jamais'}</dd></dl>
-${r.existe ? '' : '<p class="m">Déjà supprimé par son auteur.</p>'}${note ? lock(note) : ''}
+${r.existe ? '' : '<p class="m">Déjà supprimé ou remplacé par son auteur.</p>'}${note ? lock(note) : ''}
 <div class="ac"><button class="b" data-a="ok">${r.genre == 'profil' || !r.existe ? 'Classer' : 'Laisser en ligne'}</button>${r.genre == 'profil' || !r.existe ? '' : `<button class="b w" data-a="del">Supprimer ${LA[r.genre]}</button>`}${r.suspendu ? '<span class="m">Compte déjà suspendu</span>' : `<button class="b d" data-a="sus" data-q="${E(r.qui)}">Suspendre le compte</button>`}</div></div></div>`;
 }
 function draw() {
