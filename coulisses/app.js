@@ -40,7 +40,7 @@ const rpc = async (f, corps = {}, vite) => {
   return t ? JSON.parse(t) : null;
 };
 function porte(msg = '') {
-  S = null; $('#app').hidden = true; $('#log').hidden = false; $('#to').hidden = true; $('#v').innerHTML = '';
+  S = null; ST = {}; $('#app').hidden = true; $('#log').hidden = false; $('#to').hidden = true; $('#v').innerHTML = '';
   $('#f1').hidden = false; $('#f2').hidden = true; $('#code').value = ''; $('#er').textContent = msg;
   images.forEach(p => p.then(URL.revokeObjectURL, () => {})); images.clear(); vues.clear();
 }
@@ -68,6 +68,7 @@ async function sortir(msg) {
 $('#out').onclick = async () => { await valider(); sortir(); };
 
 /* ---------- Données ---------- */
+let ST = {}, per = 30;
 let S = null, cur = null, fil = '', open = false, q = '', sp = null, att = null, tm = 0;
 const images = new Map(), vues = new Set();
 const cleR = r => r.genre + r.cible;
@@ -79,6 +80,7 @@ async function charger(premier) {
     S = d; $('#log').hidden = true; $('#app').hidden = false;
     if (premier || document.activeElement?.id != 's') draw();
     nettoyer(d.restes);
+    if (view() == 'statistiques') chargerStats();
   } catch (e) {
     if (e instanceof Dehors) porte(premier ? '' : 'Reconnecte-toi.');
     else if (e.code == '42501' || e.message == 'acces refuse') await sortir('Ce compte n\'a pas accès aux coulisses.');
@@ -103,13 +105,13 @@ const oeil = new IntersectionObserver(L => L.forEach(async o => {
 const voirImages = () => { oeil.disconnect(); document.querySelectorAll('img[data-c]').forEach(i => images.has(i.dataset.c) ? images.get(i.dataset.c).then(u => i.src = u, () => {}) : oeil.observe(i)); };
 
 /* ---------- Affichage ---------- */
-const I = { sig: '<path d="M5 21V4M5 5c5-3 8 3 14 0v9c-6 3-9-3-14 0"/>', blo: '<circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/>', pho: '<rect x="3.5" y="4.5" width="17" height="15" rx="4"/><path d="m4 16 5-5 5 5 2.5-2.5 4 3.5"/>', his: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/>', msg: '<path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.500 2.5H10l-5 4v-4.5a2.5 2.5 0 0 1-1-2z"/>', usr: '<circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c1-4.5 4-6 7.5-6s6.5 1.5 7.500 6"/>', lock: '<rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', bin: '<path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13"/>' };
+const I = { sta: '<path d="M5 20v-7M12 20V4M19 20v-11"/>', sig: '<path d="M5 21V4M5 5c5-3 8 3 14 0v9c-6 3-9-3-14 0"/>', blo: '<circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/>', pho: '<rect x="3.5" y="4.5" width="17" height="15" rx="4"/><path d="m4 16 5-5 5 5 2.5-2.5 4 3.5"/>', his: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/>', msg: '<path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.500 2.5H10l-5 4v-4.5a2.5 2.5 0 0 1-1-2z"/>', usr: '<circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c1-4.5 4-6 7.5-6s6.5 1.5 7.500 6"/>', lock: '<rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', bin: '<path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13"/>' };
 const ic = (k, c = 'ic') => `<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
 const M = { sexuel: 'Nudité ou contenu sexuel', harcelement: 'Harcèlement ou moquerie', haine: 'Haine', violence: 'Violence', identite: 'Se fait passer pour quelqu\'un', spam: 'Publicité ou spam', autre: 'Autre raison' };
 const T = { photo: 'Photo', commentaire: 'Commentaire', message: 'Message', profil: 'Compte' };
 const LA = { photo: 'la photo', commentaire: 'le commentaire', message: 'le message' };
 const AU = { amis: 'Ses amis', amisDamis: 'Les amis de ses amis', monde: 'Tout le monde' };
-const V = [['signalements', 'sig', 'Signalements'], ['bloques', 'blo', 'Comptes bloqués'], ['photos', 'pho', 'Photos'], ['historique', 'his', 'Historique']];
+const V = [['signalements', 'sig', 'Signalements'], ['bloques', 'blo', 'Comptes bloqués'], ['photos', 'pho', 'Photos'], ['statistiques', 'sta', 'Statistiques'], ['historique', 'his', 'Historique']];
 const view = () => V.some(v => '#' + v[0] == location.hash) ? location.hash.slice(1) : 'signalements';
 const jour = d => new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
 const heure = d => new Date(d).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
@@ -146,7 +148,9 @@ function draw() {
   if (w == 'bloques') h = `<div class="top"><h1>Comptes bloqués</h1></div><section><h2>Suspendus par toi</h2>${S.suspendus.map(s => `<div class="row"><span class="av">${lettre(s.pseudo)}</span><span><strong>@${E(s.pseudo)}</strong><small>${E(M[s.motif] || s.motif)}. ${s.jusqua ? 'Jusqu\'au ' + jour(s.jusqua) : 'Sans date de fin'}.</small></span><button class="b w" data-a="ret" data-q="${E(s.qui)}">Rétablir</button></div>`).join('') || '<p class="m">Aucun compte suspendu.</p>'}<h2>Bloqués par beaucoup de gens</h2><p class="m">Au moins 3 personnes les ont bloqués. Ils peuvent encore publier.</p>${S.bloques.map(s => `<div class="row"><span class="av">${lettre(s.pseudo)}</span><span><strong>@${E(s.pseudo)}</strong><small>Bloqué par ${s.nb} personnes</small></span><button class="b d" data-a="sus" data-q="${E(s.qui)}">Suspendre</button></div>`).join('') || '<p class="m gap">Personne pour l\'instant.</p>'}</section>`;
   if (w == 'photos') h = `<div class="top"><h1>Photos du jour</h1><input id="s" type="search" placeholder="Pseudo ou ville" aria-label="Chercher un pseudo ou une ville" value="${E(q)}"></div>${lock('Ici, seulement les photos publiées pour « Tout le monde ». Celles réservées aux amis restent privées.')}<div id="g" class="gap"></div>`;
   if (w == 'historique') h = `<div class="top"><h1>Historique</h1></div><section>${S.historique.map(l => `<div class="row two2"><span><strong>${E(titre(l))}</strong><small>@${E(l.pseudo)}</small></span><small>${jour(l.fait_a)}, ${heure(l.fait_a)}</small></div>`).join('') || none('Rien pour l\'instant', 'Tes actions s\'afficheront ici.')}</section>`;
+  if (w == 'statistiques') h = stats();
   $('#v').innerHTML = h;
+  mesurer();
   if (w == 'photos') grille();
   const a = $('nav [aria-current]'); $('#nav').scrollLeft = a.offsetLeft - 60;
   voirImages();
@@ -156,6 +160,56 @@ function grille() {
   const L = S.photos.filter(p => (p.pseudo + ' ' + p.ville).toLowerCase().includes(q.toLowerCase().trim()));
   $('#g').innerHTML = L.map(p => `<div><div class="ph"><img alt="Photo de @${E(p.pseudo)}" data-c="${E(p.chemin)}"><span class="no"></span></div><div class="c"><span><strong>@${E(p.pseudo)}</strong><small>${p.ville ? E(p.ville) + ', ' : ''}${heure(p.publiee_a)}</small></span><button class="x" data-a="dph" data-q="${E(p.id)}" aria-label="Supprimer la photo de @${E(p.pseudo)}">${ic('bin', '')}</button></div></div>`).join('') || '<p class="m">Aucune photo.</p>';
   voirImages();
+}
+
+/* ---------- Statistiques du site ---------- */
+async function chargerStats() {
+  const p = per;
+  try { ST[p] = await rpc('coulisses_stats', { p_jours: p }); } catch (e) {
+    if (e instanceof Dehors) return porte('Reconnecte-toi.');
+    return dire('Statistiques indisponibles. Réessaie.', false);
+  }
+  if (S && view() == 'statistiques' && per == p && !$('.tip')) draw();
+}
+const NS = { tiktok: 'TikTok', instagram: 'Instagram', google: 'Google', youtube: 'YouTube', facebook: 'Facebook', whatsapp: 'WhatsApp', snapchat: 'Snapchat', direct: 'Lien direct', autre: 'Autres sites' };
+const NP = { accueil: 'Accueil', confidentialite: 'Confidentialité', conditions: 'Conditions', 'mentions-legales': 'Mentions légales' };
+const nomPays = c => { try { return c ? new Intl.DisplayNames('fr', { type: 'region' }).of(c) : 'Inconnu'; } catch { return c; } };
+const nf = x => Number(x).toLocaleString('fr-FR');
+// Les dates arrivent en AAAA-MM-JJ : midi évite tout décalage de fuseau.
+const court = d => new Date(d + 'T12:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+const barres = (t, L, nom, reste) => {
+  const gris = c => c == '' || c == 'autre' || c == '+';
+  L = [...L.filter(x => !gris(x[0])), ...L.filter(x => gris(x[0]))];
+  if (L.length > 6) L = [...L.slice(0, 5), ['+', L.slice(5).reduce((a, x) => a + x[1], 0)]];
+  const m = Math.max(1, ...L.map(x => x[1]));
+  return `<div class="br"><h3>${t}</h3>${L.length ? `<ul>${L.map(([c, n]) => `<li ${gris(c) ? 'class="n"' : ''}><span>${E(c == '+' ? reste : nom(c))}</span><b>${nf(n)}</b><u data-w="${n / m * 100}"></u></li>`).join('')}</ul>` : '<p class="m">Rien pour l\'instant.</p>'}</div>`;
+};
+function stats() {
+  const d = ST[per], tete = `<div class="top"><h1>Statistiques</h1><div class="f">${[7, 30].map(p => `<button data-p="${p}" aria-pressed="${per == p}">${p} jours</button>`).join('')}</div></div>`;
+  if (!d) return tete + '<p class="m">Chargement…</p>';
+  const J = d.jours, tot = J.reduce((a, x) => a + x.nb, 0), m = Math.max(...J.map(x => x.nb), 1);
+  const pas = [1, 2, 5].flatMap(k => [1, 10, 100, 1e3, 1e4, 1e5, 1e6].map(z => k * z)).sort((a, b) => a - b).find(p => m / p <= 2.6), haut = m * 1.02;
+  const vues = n => nf(n) + (n > 1 ? ' vues' : ' vue');
+  return tete + `<div class="st"><h2>teffy.app</h2><div class="sg"><div><div class="nums"><div><div class="big">${nf(tot)}</div><span class="m">${tot > 1 ? 'vues' : 'vue'} sur ${per} jours</span></div><div><b>${nf(J.at(-1).nb)}</b><span class="m">aujourd'hui</span></div></div>
+<div class="ch" role="group" aria-label="Vues par jour">${tot ? [1, 2].filter(k => k * pas <= m).map(k => `<span class="y" data-b="${k * pas / haut * 100}">${nf(k * pas)}</span>`).join('') : ''}${J.map(x => `<button data-n="${vues(x.nb)}" data-j="${court(x.jour)}" aria-label="${court(x.jour)} : ${vues(x.nb)}"><i data-h="${x.nb / haut * 100}"></i></button>`).join('')}</div>
+<div class="xs"><span>${court(J[0].jour)}</span><span>${court(J[J.length >> 1].jour)}</span><span>Aujourd'hui</span></div></div>${barres('Pays des visiteurs', d.pays, nomPays, 'Autres ou inconnus')}</div>
+<div class="duo">${barres('D\'où ils viennent', d.sources, c => NS[c] || c, 'Autres sites')}${barres('Pages les plus vues', d.pages, c => NP[c] || c, 'Autres')}</div></div>
+<p class="ex">${d.debut ? 'Compté depuis le ' + new Date(d.debut + 'T12:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) + '. Les navigateurs qui demandent à ne pas être suivis ne sont pas comptés.' : 'Le compteur vient de démarrer. Les premières visites s\'afficheront ici.'}</p>`;
+}
+// Tailles posées en JavaScript : la politique de sécurité de la page refuse les styles écrits dans le HTML.
+const mesurer = () => {
+  document.querySelectorAll('[data-w]').forEach(e => e.style.width = Math.max(1, e.dataset.w) + '%');
+  document.querySelectorAll('[data-h]').forEach(e => e.style.height = e.dataset.h + '%');
+  document.querySelectorAll('[data-b]').forEach(e => e.style.bottom = e.dataset.b + '%');
+};
+function bulle(e) {
+  $('.tip')?.remove();
+  const b = e.target.closest?.('.ch button'); if (!b) return;
+  const t = document.createElement('div'), c = b.parentElement;
+  t.className = 'tip'; t.innerHTML = '<b></b><span></span>';
+  t.children[0].textContent = b.dataset.n; t.children[1].textContent = b.dataset.j; c.append(t);
+  t.style.bottom = `calc(${Math.min(100, b.firstChild.offsetHeight / c.offsetHeight * 100)}% + 8px)`;
+  t.style.left = Math.max(0, Math.min(c.offsetWidth - t.offsetWidth, b.offsetLeft + b.offsetWidth / 2 - t.offsetWidth / 2)) + 'px';
 }
 
 /* ---------- Actions : envoyées au serveur 7 secondes après, le temps de pouvoir annuler ---------- */
@@ -187,6 +241,7 @@ const oter = k => S => { const n = S.signalements.length; S.signalements = S.sig
 $('#v').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
   const D = b.dataset, r = S.signalements.find(r => cleR(r) == cur);
+  if (D.p) { per = +D.p; draw(); return chargerStats(); }
   if (D.f != null) { fil = D.f; open = false; return draw(); }
   if (D.i) { cur = D.i; open = true; draw(); if (innerWidth <= 860) scrollTo(0, 0); return; }
   const k = r && cleR(r), corps = a => ({ p_genre: r.genre, p_cible: r.cible, p_action: a });
@@ -215,7 +270,9 @@ $('#dl').onclick = e => {
     S.suspendus = [{ qui, pseudo, motif, jusqua: fin }, ...S.suspendus.filter(s => s.qui != qui)];
   });
 };
-addEventListener('hashchange', () => { open = false; draw(); scrollTo(0, 0); });
+addEventListener('hashchange', () => { open = false; draw(); scrollTo(0, 0); if (S && view() == 'statistiques') chargerStats(); });
+for (const t of ['pointerover', 'focusin']) $('#v').addEventListener(t, bulle);
+$('#v').addEventListener('pointerleave', () => $('.tip')?.remove());
 document.addEventListener('visibilitychange', () => { if (!document.hidden && S) charger(); });
 setInterval(() => { if (!document.hidden && S && !$('#dl').open) charger(); }, 60000);
 ses ? charger(true) : porte();
